@@ -394,3 +394,30 @@ footer p {
     }
 }
 
+
+
+/* Research resource links */
+
+.research-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 14px 0 5px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.research-links a {
+    color: var(--crimson);
+    text-decoration: none;
+}
+
+.research-links a:hover {
+    text-decoration: underline;
+}
+
+.project-links {
+    margin: 0 0 25px;
+}
+
