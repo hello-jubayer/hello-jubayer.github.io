@@ -1,0 +1,396 @@
+
+:root {
+    --paper: #faf9f6;
+    --ink: #292929;
+    --muted: #626262;
+    --crimson: #a60f2d;
+    --line: #dedbd5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 38px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 14px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+a {
+    color: var(--crimson);
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--crimson);
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 4px;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 255px;
+    align-items: start;
+    gap: 48px;
+    padding: 55px 0 45px;
+}
+
+.eyebrow, .category, .metadata, .date, figcaption {
+    font-family: Arial, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.eyebrow {
+    color: var(--crimson);
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin: 10px 0 25px;
+}
+
+h2 {
+    font-size: 29px;
+    font-weight: 500;
+    letter-spacing: -.6px;
+    margin: 0 0 25px;
+}
+
+h3 {
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--crimson);
+    margin: 6px 0 10px;
+}
+
+p {
+    margin: 0 0 17px;
+}
+
+.portrait {
+    margin: 8px 0 0;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+figcaption {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.links {
+    display: flex;
+    gap: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+main > section:not(.intro) {
+    border-top: 1px solid var(--line);
+    padding: 32px 0;
+    scroll-margin-top: 25px;
+}
+
+.research-entry {
+    padding: 0 0 23px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.research-entry:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.research-entry p {
+    margin-bottom: 8px;
+}
+
+.category, .metadata, .date {
+    color: var(--muted);
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    gap: 24px;
+    align-items: baseline;
+}
+
+footer {
+    padding: 25px 0 40px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+footer a {
+    margin-left: 20px;
+}
+
+footer p {
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 0 22px;
+        font-size: 16px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-top: 30px;
+    }
+
+    .portrait {
+        grid-row: 1;
+        width: min(220px, 75%);
+        margin: 0 auto;
+    }
+
+    .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+.links {
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.links a {
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+
+
+/* Experience timeline */
+
+.experience-entry {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.experience-entry:first-of-type {
+    padding-top: 0;
+}
+
+.experience-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.experience-entry h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.experience-entry p {
+    margin-top: 15px;
+}
+
+.experience-entry .metadata {
+    margin-top: 3px;
+}
+
+.previous-role {
+    margin-top: 24px;
+}
+
+
+
+/* Detailed experience layout */
+
+.experience-category {
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 600;
+    margin: 30px 0 18px;
+}
+
+.experience-entry {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.experience-entry:last-child {
+    border-bottom: none;
+}
+
+.experience-entry h3 {
+    margin: 0 0 5px;
+}
+
+.responsibilities {
+    padding-left: 18px;
+    margin: 14px 0 16px;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.responsibilities li {
+    margin-bottom: 8px;
+}
+
+.professional-contact {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    border-left: 2px solid var(--crimson);
+    padding-left: 12px;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+.professional-contact a {
+    text-decoration: none;
+}
+
+.professional-contact a:hover {
+    text-decoration: underline;
+}
+
+#education p {
+    margin: 7px 0;
+}
+
+
+
+/* Research image layout */
+
+.research-visuals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.project-body .research-visuals figure {
+    margin: 0;
+}
+
+.research-visuals img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+.detail-figure {
+    grid-column: 1 / -1;
+}
+
+.research-entry {
+    display: flow-root;
+}
+
+.research-thumb {
+    float: right;
+    width: 220px;
+    max-width: 40%;
+    margin: 0 0 12px 24px;
+}
+
+.research-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+    .research-visuals {
+        grid-template-columns: 1fr;
+    }
+
+    .research-thumb {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 12px 0;
+    }
+}
+

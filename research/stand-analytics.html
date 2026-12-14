@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Stand Analytics | Jubayer Ahmed</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+.dashboard { padding: 40px 0; }
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.metric {
+    font-size: 32px;
+    color: var(--crimson);
+}
+
+.label, .filters, .chart-row, table, .note {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.label, .note { color: var(--muted); }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+select, button {
+    font: inherit;
+    padding: 9px 12px;
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--crimson); }
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 55px 1fr 40px;
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0;
+}
+
+.track {
+    background: #e5e2de;
+    height: 20px;
+}
+
+.bar {
+    height: 100%;
+    background: var(--crimson);
+}
+
+.baseline { background: #888; }
+
+.chart-block { margin: 30px 0; }
+
+.table-wrap {
+    max-height: 450px;
+    overflow: auto;
+    border: 1px solid var(--line);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: #eeece8;
+}
+
+.positive { color: var(--crimson); }
+
+.dashboard h2 { margin-top: 35px; }
+
+@media (max-width: 600px) {
+    .metrics { gap: 10px; }
+    .metric { font-size: 24px; }
+    .label { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="site-name" href="../index.html">Jubayer Ahmed</a>
+    <nav>
+        <a href="../index.html#research">Research</a>
+        <a href="stand-counting.html">Case study</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <p class="eyebrow">USDA-ARS · Central Ferry · December 2026</p>
+
+    <h1>Crop Stand Analytics</h1>
+
+    <p>Bitter vetch — DRY field</p>
+
+    <div class="metrics">
+        <div>
+            <div class="metric" id="plots"></div>
+            <div class="label">Selected plots</div>
+        </div>
+        <div>
+            <div class="metric" id="stands"></div>
+            <div class="label">Estimated stands</div>
+        </div>
+        <div>
+            <div class="metric" id="average"></div>
+            <div class="label">Mean stands per plot</div>
+        </div>
+    </div>
+
+    <div class="filters">
+        <label>
+            V6 stand count
+            <select id="range">
+                <option value="all">All plots</option>
+                <option value="0,5">0–5 stands</option>
+                <option value="6,10">6–10 stands</option>
+                <option value="11,15">11–15 stands</option>
+                <option value="16,20">16–20 stands</option>
+                <option value="21,25">21–25 stands</option>
+                <option value="26,30">26–30 stands</option>
+                <option value="31,35">31–35 stands</option>
+            </select>
+        </label>
+
+        <label>
+            Algorithm changes
+            <select id="change">
+                <option value="all">All records</option>
+                <option value="added">Additional detections</option>
+                <option value="same">Unchanged counts</option>
+            </select>
+        </label>
+
+        <label>
+            Sort records
+            <select id="sort">
+                <option value="id">Record number</option>
+                <option value="high">Highest V6 count</option>
+                <option value="low">Lowest V6 count</option>
+                <option value="added">Most additional detections</option>
+            </select>
+        </label>
+
+        <button id="reset">Reset filters</button>
+    </div>
+
+    <h2>Stand count distribution</h2>
+
+    <div id="distribution" class="chart-block"></div>
+
+    <h2>V5 and V6 comparison</h2>
+
+    <div id="comparison" class="chart-block"></div>
+
+    <p id="difference" aria-live="polite"></p>
+
+    <p class="note">
+        Additional detections do not represent a measured
+        improvement in accuracy.
+    </p>
+
+    <h2>Individual plot results</h2>
+
+    <p id="record-count" class="note"></p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Record</th>
+                    <th>V5 count</th>
+                    <th>V6 count</th>
+                    <th>Additional</th>
+                </tr>
+            </thead>
+            <tbody id="records"></tbody>
+        </table>
+    </div>
+
+    <p class="note">
+        Display record numbers are not original research plot IDs.
+        Accession information and geographic coordinates are omitted.
+        Counts are image-derived estimates pending independent
+        field validation.
+    </p>
+
+    <p><a href="stand-counting.html">Back to case study</a></p>
+
+</main>
+
+<footer>
+    <span>Jubayer Ahmed</span>
+    <p>Personal portfolio. Not an official USDA website.</p>
+</footer>
+
+<script>
+const data = [{"v5":13,"v6":13,"added":0,"id":1},{"v5":6,"v6":8,"added":2,"id":2},{"v5":15,"v6":15,"added":0,"id":3},{"v5":12,"v6":13,"added":1,"id":4},{"v5":13,"v6":14,"added":1,"id":5},{"v5":5,"v6":6,"added":1,"id":6},{"v5":12,"v6":17,"added":5,"id":7},{"v5":10,"v6":14,"added":4,"id":8},{"v5":10,"v6":11,"added":1,"id":9},{"v5":18,"v6":18,"added":0,"id":10},{"v5":15,"v6":17,"added":2,"id":11},{"v5":14,"v6":14,"added":0,"id":12},{"v5":15,"v6":16,"added":1,"id":13},{"v5":4,"v6":6,"added":2,"id":14},{"v5":6,"v6":12,"added":6,"id":15},{"v5":11,"v6":12,"added":1,"id":16},{"v5":10,"v6":13,"added":3,"id":17},{"v5":11,"v6":13,"added":2,"id":18},{"v5":12,"v6":12,"added":0,"id":19},{"v5":17,"v6":18,"added":1,"id":20},{"v5":6,"v6":9,"added":3,"id":21},{"v5":14,"v6":15,"added":1,"id":22},{"v5":15,"v6":17,"added":2,"id":23},{"v5":15,"v6":17,"added":2,"id":24},{"v5":11,"v6":11,"added":0,"id":25},{"v5":19,"v6":20,"added":1,"id":26},{"v5":9,"v6":10,"added":1,"id":27},{"v5":8,"v6":13,"added":5,"id":28},{"v5":10,"v6":11,"added":1,"id":29},{"v5":18,"v6":18,"added":0,"id":30},{"v5":11,"v6":11,"added":0,"id":31},{"v5":3,"v6":12,"added":9,"id":32},{"v5":11,"v6":12,"added":1,"id":33},{"v5":16,"v6":16,"added":0,"id":34},{"v5":10,"v6":10,"added":0,"id":35},{"v5":8,"v6":9,"added":1,"id":36},{"v5":13,"v6":13,"added":0,"id":37},{"v5":7,"v6":7,"added":0,"id":38},{"v5":14,"v6":16,"added":2,"id":39},{"v5":7,"v6":13,"added":6,"id":40},{"v5":9,"v6":11,"added":2,"id":41},{"v5":15,"v6":16,"added":1,"id":42},{"v5":12,"v6":14,"added":2,"id":43},{"v5":10,"v6":10,"added":0,"id":44},{"v5":9,"v6":11,"added":2,"id":45},{"v5":7,"v6":11,"added":4,"id":46},{"v5":12,"v6":12,"added":0,"id":47},{"v5":15,"v6":15,"added":0,"id":48},{"v5":14,"v6":15,"added":1,"id":49},{"v5":9,"v6":9,"added":0,"id":50},{"v5":15,"v6":16,"added":1,"id":51},{"v5":10,"v6":13,"added":3,"id":52},{"v5":15,"v6":15,"added":0,"id":53},{"v5":10,"v6":12,"added":2,"id":54},{"v5":12,"v6":12,"added":0,"id":55},{"v5":8,"v6":11,"added":3,"id":56},{"v5":18,"v6":18,"added":0,"id":57},{"v5":8,"v6":8,"added":0,"id":58},{"v5":16,"v6":16,"added":0,"id":59},{"v5":12,"v6":14,"added":2,"id":60},{"v5":16,"v6":16,"added":0,"id":61},{"v5":7,"v6":8,"added":1,"id":62},{"v5":17,"v6":19,"added":2,"id":63},{"v5":19,"v6":19,"added":0,"id":64},{"v5":13,"v6":15,"added":2,"id":65},{"v5":10,"v6":12,"added":2,"id":66},{"v5":12,"v6":13,"added":1,"id":67},{"v5":13,"v6":14,"added":1,"id":68},{"v5":10,"v6":12,"added":2,"id":69},{"v5":17,"v6":18,"added":1,"id":70},{"v5":17,"v6":17,"added":0,"id":71},{"v5":9,"v6":12,"added":3,"id":72},{"v5":12,"v6":14,"added":2,"id":73},{"v5":14,"v6":14,"added":0,"id":74},{"v5":10,"v6":15,"added":5,"id":75},{"v5":18,"v6":18,"added":0,"id":76},{"v5":14,"v6":15,"added":1,"id":77},{"v5":11,"v6":15,"added":4,"id":78},{"v5":14,"v6":15,"added":1,"id":79},{"v5":11,"v6":14,"added":3,"id":80},{"v5":10,"v6":12,"added":2,"id":81},{"v5":21,"v6":23,"added":2,"id":82},{"v5":12,"v6":12,"added":0,"id":83},{"v5":8,"v6":9,"added":1,"id":84},{"v5":10,"v6":11,"added":1,"id":85},{"v5":10,"v6":11,"added":1,"id":86},{"v5":11,"v6":13,"added":2,"id":87},{"v5":13,"v6":13,"added":0,"id":88},{"v5":9,"v6":9,"added":0,"id":89},{"v5":14,"v6":14,"added":0,"id":90},{"v5":7,"v6":7,"added":0,"id":91},{"v5":4,"v6":7,"added":3,"id":92},{"v5":11,"v6":11,"added":0,"id":93},{"v5":9,"v6":10,"added":1,"id":94},{"v5":3,"v6":9,"added":6,"id":95},{"v5":12,"v6":12,"added":0,"id":96},{"v5":14,"v6":15,"added":1,"id":97},{"v5":5,"v6":10,"added":5,"id":98},{"v5":7,"v6":8,"added":1,"id":99},{"v5":6,"v6":8,"added":2,"id":100},{"v5":10,"v6":11,"added":1,"id":101},{"v5":16,"v6":16,"added":0,"id":102},{"v5":11,"v6":11,"added":0,"id":103},{"v5":10,"v6":11,"added":1,"id":104},{"v5":9,"v6":9,"added":0,"id":105},{"v5":10,"v6":13,"added":3,"id":106},{"v5":12,"v6":13,"added":1,"id":107},{"v5":15,"v6":18,"added":3,"id":108},{"v5":10,"v6":10,"added":0,"id":109},{"v5":17,"v6":17,"added":0,"id":110},{"v5":12,"v6":15,"added":3,"id":111},{"v5":1,"v6":3,"added":2,"id":112},{"v5":17,"v6":17,"added":0,"id":113},{"v5":12,"v6":17,"added":5,"id":114},{"v5":16,"v6":18,"added":2,"id":115},{"v5":16,"v6":16,"added":0,"id":116},{"v5":2,"v6":9,"added":7,"id":117},{"v5":18,"v6":18,"added":0,"id":118},{"v5":9,"v6":13,"added":4,"id":119},{"v5":18,"v6":21,"added":3,"id":120},{"v5":10,"v6":11,"added":1,"id":121},{"v5":9,"v6":10,"added":1,"id":122},{"v5":15,"v6":16,"added":1,"id":123},{"v5":12,"v6":15,"added":3,"id":124},{"v5":15,"v6":17,"added":2,"id":125},{"v5":15,"v6":15,"added":0,"id":126},{"v5":6,"v6":12,"added":6,"id":127},{"v5":4,"v6":9,"added":5,"id":128},{"v5":9,"v6":10,"added":1,"id":129},{"v5":13,"v6":15,"added":2,"id":130},{"v5":16,"v6":16,"added":0,"id":131},{"v5":6,"v6":8,"added":2,"id":132},{"v5":9,"v6":10,"added":1,"id":133},{"v5":12,"v6":15,"added":3,"id":134},{"v5":6,"v6":8,"added":2,"id":135},{"v5":12,"v6":15,"added":3,"id":136},{"v5":13,"v6":14,"added":1,"id":137},{"v5":17,"v6":18,"added":1,"id":138},{"v5":9,"v6":12,"added":3,"id":139},{"v5":17,"v6":18,"added":1,"id":140},{"v5":11,"v6":12,"added":1,"id":141},{"v5":19,"v6":19,"added":0,"id":142},{"v5":14,"v6":15,"added":1,"id":143},{"v5":10,"v6":12,"added":2,"id":144},{"v5":16,"v6":17,"added":1,"id":145},{"v5":7,"v6":7,"added":0,"id":146},{"v5":6,"v6":6,"added":0,"id":147},{"v5":14,"v6":15,"added":1,"id":148},{"v5":9,"v6":13,"added":4,"id":149},{"v5":11,"v6":13,"added":2,"id":150},{"v5":7,"v6":9,"added":2,"id":151},{"v5":9,"v6":9,"added":0,"id":152},{"v5":13,"v6":14,"added":1,"id":153},{"v5":12,"v6":17,"added":5,"id":154},{"v5":5,"v6":7,"added":2,"id":155},{"v5":9,"v6":9,"added":0,"id":156},{"v5":15,"v6":16,"added":1,"id":157},{"v5":12,"v6":12,"added":0,"id":158},{"v5":10,"v6":12,"added":2,"id":159},{"v5":20,"v6":20,"added":0,"id":160},{"v5":10,"v6":10,"added":0,"id":161},{"v5":7,"v6":9,"added":2,"id":162},{"v5":9,"v6":10,"added":1,"id":163},{"v5":14,"v6":14,"added":0,"id":164},{"v5":8,"v6":13,"added":5,"id":165},{"v5":0,"v6":7,"added":7,"id":166},{"v5":15,"v6":15,"added":0,"id":167},{"v5":3,"v6":7,"added":4,"id":168},{"v5":5,"v6":7,"added":2,"id":169},{"v5":12,"v6":12,"added":0,"id":170},{"v5":12,"v6":13,"added":1,"id":171},{"v5":18,"v6":20,"added":2,"id":172},{"v5":14,"v6":15,"added":1,"id":173},{"v5":11,"v6":12,"added":1,"id":174},{"v5":9,"v6":10,"added":1,"id":175},{"v5":7,"v6":7,"added":0,"id":176},{"v5":12,"v6":14,"added":2,"id":177},{"v5":16,"v6":17,"added":1,"id":178},{"v5":12,"v6":12,"added":0,"id":179},{"v5":14,"v6":15,"added":1,"id":180},{"v5":18,"v6":18,"added":0,"id":181},{"v5":5,"v6":6,"added":1,"id":182},{"v5":12,"v6":12,"added":0,"id":183},{"v5":10,"v6":13,"added":3,"id":184},{"v5":18,"v6":18,"added":0,"id":185},{"v5":19,"v6":21,"added":2,"id":186},{"v5":12,"v6":13,"added":1,"id":187},{"v5":15,"v6":17,"added":2,"id":188},{"v5":7,"v6":8,"added":1,"id":189},{"v5":15,"v6":15,"added":0,"id":190},{"v5":8,"v6":8,"added":0,"id":191},{"v5":13,"v6":14,"added":1,"id":192},{"v5":6,"v6":8,"added":2,"id":193},{"v5":13,"v6":15,"added":2,"id":194},{"v5":14,"v6":17,"added":3,"id":195},{"v5":16,"v6":16,"added":0,"id":196},{"v5":11,"v6":14,"added":3,"id":197},{"v5":17,"v6":18,"added":1,"id":198},{"v5":9,"v6":9,"added":0,"id":199},{"v5":19,"v6":20,"added":1,"id":200},{"v5":18,"v6":18,"added":0,"id":201},{"v5":16,"v6":16,"added":0,"id":202},{"v5":12,"v6":12,"added":0,"id":203},{"v5":16,"v6":16,"added":0,"id":204},{"v5":12,"v6":14,"added":2,"id":205},{"v5":13,"v6":14,"added":1,"id":206},{"v5":15,"v6":16,"added":1,"id":207},{"v5":14,"v6":14,"added":0,"id":208},{"v5":18,"v6":18,"added":0,"id":209},{"v5":4,"v6":14,"added":10,"id":210},{"v5":18,"v6":20,"added":2,"id":211},{"v5":20,"v6":23,"added":3,"id":212},{"v5":8,"v6":11,"added":3,"id":213},{"v5":12,"v6":13,"added":1,"id":214},{"v5":14,"v6":14,"added":0,"id":215},{"v5":13,"v6":13,"added":0,"id":216},{"v5":10,"v6":11,"added":1,"id":217},{"v5":7,"v6":9,"added":2,"id":218},{"v5":11,"v6":11,"added":0,"id":219},{"v5":16,"v6":18,"added":2,"id":220},{"v5":20,"v6":20,"added":0,"id":221},{"v5":8,"v6":11,"added":3,"id":222},{"v5":5,"v6":11,"added":6,"id":223},{"v5":8,"v6":15,"added":7,"id":224},{"v5":15,"v6":15,"added":0,"id":225},{"v5":11,"v6":11,"added":0,"id":226},{"v5":11,"v6":11,"added":0,"id":227},{"v5":10,"v6":12,"added":2,"id":228},{"v5":11,"v6":15,"added":4,"id":229},{"v5":10,"v6":12,"added":2,"id":230},{"v5":12,"v6":13,"added":1,"id":231},{"v5":12,"v6":12,"added":0,"id":232},{"v5":13,"v6":15,"added":2,"id":233},{"v5":15,"v6":16,"added":1,"id":234},{"v5":12,"v6":14,"added":2,"id":235},{"v5":15,"v6":15,"added":0,"id":236},{"v5":16,"v6":18,"added":2,"id":237},{"v5":15,"v6":16,"added":1,"id":238},{"v5":12,"v6":15,"added":3,"id":239},{"v5":11,"v6":11,"added":0,"id":240},{"v5":12,"v6":12,"added":0,"id":241},{"v5":9,"v6":10,"added":1,"id":242},{"v5":12,"v6":14,"added":2,"id":243},{"v5":6,"v6":10,"added":4,"id":244},{"v5":15,"v6":15,"added":0,"id":245},{"v5":9,"v6":9,"added":0,"id":246},{"v5":17,"v6":19,"added":2,"id":247},{"v5":15,"v6":15,"added":0,"id":248},{"v5":14,"v6":16,"added":2,"id":249},{"v5":12,"v6":12,"added":0,"id":250},{"v5":9,"v6":15,"added":6,"id":251},{"v5":15,"v6":15,"added":0,"id":252},{"v5":13,"v6":13,"added":0,"id":253},{"v5":6,"v6":6,"added":0,"id":254},{"v5":13,"v6":13,"added":0,"id":255},{"v5":13,"v6":15,"added":2,"id":256},{"v5":12,"v6":19,"added":7,"id":257},{"v5":7,"v6":9,"added":2,"id":258},{"v5":10,"v6":12,"added":2,"id":259},{"v5":8,"v6":9,"added":1,"id":260},{"v5":9,"v6":12,"added":3,"id":261},{"v5":11,"v6":11,"added":0,"id":262},{"v5":14,"v6":14,"added":0,"id":263},{"v5":15,"v6":15,"added":0,"id":264},{"v5":10,"v6":12,"added":2,"id":265},{"v5":12,"v6":12,"added":0,"id":266},{"v5":18,"v6":20,"added":2,"id":267},{"v5":6,"v6":12,"added":6,"id":268},{"v5":5,"v6":7,"added":2,"id":269},{"v5":21,"v6":21,"added":0,"id":270},{"v5":9,"v6":14,"added":5,"id":271},{"v5":19,"v6":19,"added":0,"id":272},{"v5":13,"v6":14,"added":1,"id":273},{"v5":16,"v6":18,"added":2,"id":274},{"v5":17,"v6":18,"added":1,"id":275},{"v5":11,"v6":11,"added":0,"id":276},{"v5":8,"v6":8,"added":0,"id":277},{"v5":15,"v6":15,"added":0,"id":278},{"v5":19,"v6":19,"added":0,"id":279},{"v5":13,"v6":13,"added":0,"id":280},{"v5":15,"v6":15,"added":0,"id":281},{"v5":15,"v6":16,"added":1,"id":282},{"v5":14,"v6":16,"added":2,"id":283},{"v5":6,"v6":7,"added":1,"id":284},{"v5":15,"v6":16,"added":1,"id":285},{"v5":8,"v6":9,"added":1,"id":286},{"v5":14,"v6":17,"added":3,"id":287},{"v5":14,"v6":14,"added":0,"id":288},{"v5":9,"v6":14,"added":5,"id":289},{"v5":14,"v6":16,"added":2,"id":290},{"v5":16,"v6":18,"added":2,"id":291},{"v5":10,"v6":12,"added":2,"id":292},{"v5":17,"v6":17,"added":0,"id":293},{"v5":13,"v6":15,"added":2,"id":294},{"v5":16,"v6":16,"added":0,"id":295},{"v5":12,"v6":12,"added":0,"id":296},{"v5":15,"v6":15,"added":0,"id":297},{"v5":14,"v6":14,"added":0,"id":298},{"v5":11,"v6":13,"added":2,"id":299},{"v5":5,"v6":5,"added":0,"id":300},{"v5":10,"v6":10,"added":0,"id":301},{"v5":16,"v6":16,"added":0,"id":302},{"v5":17,"v6":18,"added":1,"id":303},{"v5":12,"v6":13,"added":1,"id":304},{"v5":12,"v6":13,"added":1,"id":305},{"v5":8,"v6":13,"added":5,"id":306},{"v5":13,"v6":14,"added":1,"id":307},{"v5":13,"v6":13,"added":0,"id":308},{"v5":12,"v6":13,"added":1,"id":309},{"v5":11,"v6":13,"added":2,"id":310},{"v5":15,"v6":15,"added":0,"id":311},{"v5":12,"v6":15,"added":3,"id":312},{"v5":10,"v6":11,"added":1,"id":313},{"v5":14,"v6":15,"added":1,"id":314},{"v5":6,"v6":11,"added":5,"id":315},{"v5":13,"v6":18,"added":5,"id":316},{"v5":12,"v6":13,"added":1,"id":317},{"v5":18,"v6":21,"added":3,"id":318},{"v5":10,"v6":13,"added":3,"id":319},{"v5":11,"v6":11,"added":0,"id":320},{"v5":15,"v6":15,"added":0,"id":321},{"v5":4,"v6":14,"added":10,"id":322},{"v5":8,"v6":11,"added":3,"id":323},{"v5":11,"v6":12,"added":1,"id":324},{"v5":4,"v6":5,"added":1,"id":325},{"v5":13,"v6":13,"added":0,"id":326},{"v5":14,"v6":14,"added":0,"id":327},{"v5":13,"v6":13,"added":0,"id":328},{"v5":14,"v6":14,"added":0,"id":329},{"v5":13,"v6":13,"added":0,"id":330},{"v5":16,"v6":16,"added":0,"id":331},{"v5":14,"v6":15,"added":1,"id":332},{"v5":9,"v6":10,"added":1,"id":333},{"v5":14,"v6":15,"added":1,"id":334},{"v5":8,"v6":8,"added":0,"id":335},{"v5":6,"v6":9,"added":3,"id":336},{"v5":7,"v6":10,"added":3,"id":337},{"v5":7,"v6":9,"added":2,"id":338},{"v5":10,"v6":13,"added":3,"id":339},{"v5":14,"v6":15,"added":1,"id":340},{"v5":8,"v6":11,"added":3,"id":341},{"v5":15,"v6":16,"added":1,"id":342},{"v5":10,"v6":10,"added":0,"id":343},{"v5":11,"v6":11,"added":0,"id":344},{"v5":13,"v6":14,"added":1,"id":345},{"v5":16,"v6":17,"added":1,"id":346},{"v5":13,"v6":14,"added":1,"id":347},{"v5":10,"v6":10,"added":0,"id":348},{"v5":18,"v6":19,"added":1,"id":349},{"v5":9,"v6":10,"added":1,"id":350},{"v5":10,"v6":10,"added":0,"id":351},{"v5":15,"v6":17,"added":2,"id":352},{"v5":15,"v6":17,"added":2,"id":353},{"v5":7,"v6":11,"added":4,"id":354},{"v5":12,"v6":14,"added":2,"id":355},{"v5":18,"v6":18,"added":0,"id":356},{"v5":11,"v6":13,"added":2,"id":357},{"v5":12,"v6":13,"added":1,"id":358},{"v5":10,"v6":10,"added":0,"id":359},{"v5":7,"v6":9,"added":2,"id":360}];
+
+const get = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+
+const groups = [
+    [0,5], [6,10], [11,15],
+    [16,20], [21,25], [26,30], [31,35]
+];
+
+function bar(label, count, maximum, baseline = false) {
+    const width = maximum ? count / maximum * 100 : 0;
+    return `
+        <div class="chart-row">
+            <span>${label}</span>
+            <div class="track">
+                <div class="bar ${baseline ? "baseline" : ""}"
+                     style="width:${width}%"></div>
+            </div>
+            <span>${fmt(count)}</span>
+        </div>`;
+}
+
+function render() {
+
+    let rows = data.slice();
+
+    if (get("range").value !== "all") {
+        const [low, high] = get("range").value.split(",").map(Number);
+        rows = rows.filter(r => r.v6 >= low && r.v6 <= high);
+    }
+
+    if (get("change").value === "added")
+        rows = rows.filter(r => r.added > 0);
+
+    if (get("change").value === "same")
+        rows = rows.filter(r => r.added === 0);
+
+    const sorting = get("sort").value;
+
+    if (sorting === "high")
+        rows.sort((a,b) => b.v6-a.v6);
+
+    if (sorting === "low")
+        rows.sort((a,b) => a.v6-b.v6);
+
+    if (sorting === "added")
+        rows.sort((a,b) => b.added-a.added);
+
+    const v5 = rows.reduce((s,r) => s+r.v5, 0);
+    const v6 = rows.reduce((s,r) => s+r.v6, 0);
+
+    get("plots").textContent = fmt(rows.length);
+    get("stands").textContent = fmt(v6);
+    get("average").textContent =
+        rows.length ? (v6/rows.length).toFixed(2) : "—";
+
+    const bins = groups.map(([low,high]) => ({
+        label: low+"–"+high,
+        count: rows.filter(r =>
+            r.v6 >= low && r.v6 <= high
+        ).length
+    }));
+
+    const maximum = Math.max(...bins.map(b=>b.count), 1);
+
+    get("distribution").innerHTML = bins.map(b =>
+        bar(b.label, b.count, maximum)
+    ).join("");
+
+    const maxTotal = Math.max(v5,v6,1);
+
+    get("comparison").innerHTML =
+        bar("V5",v5,maxTotal,true) +
+        bar("V6",v6,maxTotal);
+
+    const added = v6-v5;
+
+    get("difference").textContent =
+        fmt(added) + " additional detections" +
+        (v5 ? " · " + (added/v5*100).toFixed(2) +
+        "% increase in detections" : "");
+
+    get("record-count").textContent =
+        "Showing " + rows.length + " of " + data.length + " records.";
+
+    get("records").innerHTML = rows.length ?
+        rows.map(r => `
+            <tr>
+                <td>${String(r.id).padStart(3,"0")}</td>
+                <td>${r.v5}</td>
+                <td>${r.v6}</td>
+                <td class="${r.added > 0 ? "positive" : ""}">
+                    ${r.added > 0 ? "+" : ""}${r.added}
+                </td>
+            </tr>
+        `).join("") :
+        '<tr><td colspan="4">No matching records</td></tr>';
+}
+
+["range","change","sort"].forEach(id =>
+    get(id).addEventListener("change",render)
+);
+
+get("reset").addEventListener("click",()=>{
+    get("range").value = "all";
+    get("change").value = "all";
+    get("sort").value = "id";
+    render();
+});
+
+render();
+</script>
+
+</body>
+</html>
