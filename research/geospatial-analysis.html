@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geospatial Research | Jubayer Ahmed</title>
+<meta name="description" content="Geospatial and statistical research using agricultural drone imagery.">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+.research-page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+.research-page h1 {
+    color: #a60f2d;
+    line-height: 1.2;
+}
+.research-page h2 {
+    margin-top: 42px;
+}
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    padding: 25px 0;
+    margin: 30px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+.metrics strong {
+    color: #a60f2d;
+    font-size: 34px;
+    display: block;
+}
+.research-page figure {
+    margin: 24px 0;
+}
+.research-page figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: zoom-in;
+}
+.research-page figcaption {
+    font-size: 14px;
+    opacity: .8;
+    margin-top: 10px;
+}
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+@media(max-width:700px) {
+    .chart-grid {grid-template-columns:1fr;}
+    .metrics strong {font-size:25px;}
+}
+</style>
+</head>
+<body>
+<main class="research-page">
+
+<p><a href="../index.html">&larr; Back to homepage</a></p>
+
+<h1>Geospatial and Statistical Analysis of Crop Development</h1>
+
+<p>USDA-ARS | Central Ferry, Washington | 2026</p>
+<p><em>Research in progress</em></p>
+
+<p>My research focuses on using multispectral drone imagery
+to study variation in crop development across experimental
+plots. I use Python and geospatial tools to extract
+plot-level measurements and transform aerial imagery into
+structured data for statistical analysis.</p>
+
+<div class="metrics">
+<div><strong>616</strong>Grid polygons analyzed</div>
+<div><strong>4.72M</strong>Pixel observations per band</div>
+<div><strong>22</strong>Dataset columns</div>
+</div>
+
+<p><strong>Tools:</strong> Python, QGIS, GDAL, NumPy,
+Pandas and Matplotlib.</p>
+
+<h2>Multispectral imagery and vegetation segmentation</h2>
+
+<p>I examined near-infrared and red imagery to distinguish
+vegetation from its surrounding background and evaluate
+different spectral thresholds.</p>
+
+<figure>
+<a href="../assets/images/research/geospatial/NDVI_Visual_Diagnostic.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/geospatial/NDVI_Visual_Diagnostic.png" alt="Multispectral imagery and vegetation segmentation across three early lentil plots." loading="lazy">
+</a>
+<figcaption>Multispectral imagery and vegetation segmentation across three early lentil plots.</figcaption>
+</figure>
+
+<h2>Spatial variation across the field</h2>
+
+<p>Plot-level measurements were organized into a spatial
+grid to examine variation across field rows and planting
+positions.</p>
+
+<figure>
+<a href="../assets/images/research/geospatial/Field_Vegetation_Heatmap.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/geospatial/Field_Vegetation_Heatmap.png" alt="Vegetation signal across 616 grid polygons using a provisional NDVI threshold of 0.30." loading="lazy">
+</a>
+<figcaption>Vegetation signal across 616 grid polygons using a provisional NDVI threshold of 0.30.</figcaption>
+</figure>
+
+<h2>Exploratory statistical analysis</h2>
+
+<p>I used descriptive statistics, empirical probability
+distributions and sensitivity analysis to better understand
+the extracted measurements.</p>
+
+<div class="chart-grid">
+
+<figure>
+<a href="../assets/images/research/geospatial/NDVI_Distribution.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/geospatial/NDVI_Distribution.png" alt="Distribution of whole-plot provisional NDVI." loading="lazy">
+</a>
+<figcaption>Distribution of whole-plot provisional NDVI.</figcaption>
+</figure>
+
+<figure>
+<a href="../assets/images/research/geospatial/Empirical_Distribution.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/geospatial/Empirical_Distribution.png" alt="Empirical cumulative probability distribution." loading="lazy">
+</a>
+<figcaption>Empirical cumulative probability distribution.</figcaption>
+</figure>
+</div>
+<figure>
+<a href="../assets/images/research/geospatial/Threshold_Sensitivity.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/geospatial/Threshold_Sensitivity.png" alt="Comparison of three exploratory vegetation thresholds." loading="lazy">
+</a>
+<figcaption>Comparison of three exploratory vegetation thresholds.</figcaption>
+</figure>
+
+<h2>Connection to my coursework</h2>
+
+<p>This project has allowed me to apply concepts from
+<strong>Model-based and Data-based Methods for Data Analytics</strong>,
+including empirical probability, distributions and
+exploratory data analysis.</p>
+
+<p>My coursework in <strong>Corporate Data Analytics</strong>
+also connects closely to how I visualize, interpret and
+communicate research findings.</p>
+
+<h2>Current limitations and next steps</h2>
+
+<p>These preliminary results are based on drone imagery
+collected on June 25, 2026. Reflectance calibration,
+physical plot identity and independent field validation
+remain to be confirmed.</p>
+
+<p>I plan to extend this analysis across multiple sampling
+dates and apply methods from
+<strong>Statistical Modeling for Data Analytics</strong>
+to investigate relationships between aerial measurements
+and manually collected field traits.</p>
+
+<hr>
+<p>Jubayer Ahmed | Research Portfolio</p>
+
+</main>
+</body>
+</html>
