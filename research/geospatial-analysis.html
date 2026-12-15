@@ -280,6 +280,12 @@ against field measurements.</em></p>
 <section id="temporal-analysis">
 
 <h2>Temporal spectral analysis</h2>
+<p><strong>Spatial alignment update:</strong>
+Subsequent visual inspection revealed offsets between
+several drone acquisitions. The temporal results below
+are retained as preliminary comparisons and require
+reassessment after spatial registration is corrected.</p>
+
 
 <p>I extended my analysis across four sampling dates
 to examine how spectral measurements changed throughout
@@ -343,6 +349,58 @@ repeated observations before predictive modeling.</p>
 not validated measurements of crop growth or health.
 Differences in image resolution, spatial registration
 and reflectance calibration may influence the results.</em></p>
+
+</section>
+
+
+<section id="spatial-regression">
+
+<h2>Spatial regression and model evaluation</h2>
+
+<p>I investigated whether field position could explain
+variation in spectral measurements across 616 early
+lentil grid polygons. Using the June 25 imagery, I
+compared a mean baseline, multiple linear regression,
+quadratic regression and Ridge regression.</p>
+
+<p>Rather than randomly splitting neighboring plots,
+I held out contiguous sections of the field to evaluate
+how well each model performed on unseen locations.</p>
+
+<div class="metrics">
+<div><strong>616</strong>Grid polygons</div>
+<div><strong>4</strong>Model configurations</div>
+<div><strong>2</strong>Spatial validation schemes</div>
+</div>
+
+<figure>
+<a href="../assets/images/research/regression/Model_Comparison.png"
+target="_blank" rel="noopener">
+<img src="../assets/images/research/regression/Model_Comparison.png"
+alt="Held-out RMSE comparison of four regression models"
+loading="lazy">
+</a>
+<figcaption>Model performance under row-band and
+position-band spatial validation. Lower RMSE is better.</figcaption>
+</figure>
+
+<h3>What I learned</h3>
+
+<p>Field position alone provided limited predictive
+information. While regularization improved the quadratic
+model, the more complex models did not consistently
+outperform the mean baseline.</p>
+
+<p>This analysis helped me apply regression,
+regularization and model evaluation methods from
+<strong>Statistical Modeling for Data Analytics</strong>
+to a real research problem.</p>
+
+<p><em>The prediction target is a provisional spectral
+pixel fraction, not measured canopy cover, plant count
+or crop health. All models produced negative held-out
+R-squared values relative to the overall mean benchmark.
+Independent field validation remains outstanding.</em></p>
 
 </section>
 
