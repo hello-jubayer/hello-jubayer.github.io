@@ -154,6 +154,80 @@ exploratory data analysis.</p>
 also connects closely to how I visualize, interpret and
 communicate research findings.</p>
 
+
+<section id="multivariate-analysis">
+
+<h2>Multivariate statistical analysis</h2>
+
+<p>I examined relationships between four spectral features
+extracted from 616 early lentil grid polygons. Three of
+the features showed strong correlations, suggesting
+that they contain much of the same information.</p>
+
+<div class="metrics">
+<div><strong>0.973</strong>Strongest Pearson correlation</div>
+<div><strong>98.57%</strong>Variance retained by two components</div>
+<div><strong>50%</strong>Reduction in feature dimensions</div>
+</div>
+
+<h3>Correlation analysis</h3>
+
+<div class="chart-grid">
+
+<figure>
+<a href="../assets/images/research/multivariate/Pearson.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/multivariate/Pearson.png" alt="Pearson correlation matrix" loading="lazy">
+</a>
+<figcaption>Pearson correlation matrix</figcaption>
+</figure>
+
+<figure>
+<a href="../assets/images/research/multivariate/Spearman.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/multivariate/Spearman.png" alt="Spearman rank correlation matrix" loading="lazy">
+</a>
+<figcaption>Spearman rank correlation matrix</figcaption>
+</figure>
+
+</div>
+
+<h3>Principal component analysis</h3>
+
+<p>After standardizing the four features, I used principal
+component analysis to reduce dimensionality. The first
+two components retained approximately 98.57% of the
+original standardized feature variance.</p>
+
+<div class="chart-grid">
+
+<figure>
+<a href="../assets/images/research/multivariate/PCA_Variance.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/multivariate/PCA_Variance.png" alt="Variance explained by each principal component" loading="lazy">
+</a>
+<figcaption>Variance explained by each principal component</figcaption>
+</figure>
+
+<figure>
+<a href="../assets/images/research/multivariate/PCA_Loadings.png" target="_blank" rel="noopener">
+<img src="../assets/images/research/multivariate/PCA_Loadings.png" alt="Relationships between features and principal components" loading="lazy">
+</a>
+<figcaption>Relationships between features and principal components</figcaption>
+</figure>
+
+</div>
+
+<p>This analysis allowed me to apply multivariate statistical
+concepts from my coursework at Washington State University,
+particularly covariance, correlation, standardization
+and dimensionality reduction.</p>
+
+<p><em>These findings are exploratory. All four features
+are derived from the same provisional spectral index.
+Explained variance does not represent prediction accuracy,
+and the results have not been independently validated
+against field measurements.</em></p>
+
+</section>
+
 <h2>Current limitations and next steps</h2>
 
 <p>These preliminary results are based on drone imagery
