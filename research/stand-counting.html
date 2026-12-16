@@ -120,6 +120,8 @@
         </p>
 
         <h1>Automated Crop Stand Counting</h1>
+<p id="technical-workflow-subtitle" style="color:#666; margin-top:-.4em; font-size:1.05em;">Geospatial Data Processing, Computer Vision and Automated Feature Extraction</p>
+
 
         <p class="metadata">
             Python · QGIS · GDAL · NDVI · Image Processing
@@ -152,23 +154,91 @@
         </div>
     </div>
 
-    <h2>Background</h2>
+    <h2>Background and Research Objective</h2>
 
-    <p>As part of my research at USDA-ARS, I proposed developing a method to automate field data collection using drone imagery. I started with plant stand counting, which is traditionally done manually for each experimental plot.</p>
+    <p>As part of my research at USDA-ARS, I proposed developing a computational approach to automate agricultural field data collection using high-resolution drone imagery. The main objective was to transform large volumes of spatial imagery into structured, measurable and interpretable datasets while reducing reliance on manual data collection.</p>
+<p>Plant stand counting was selected as the initial application of this approach. However, the broader objective is to establish a flexible data-processing framework that can be extended to extract and analyze different plant characteristics from aerial imagery.</p>
 
-    <p>For the initial implementation, I worked with bitter vetch grown under dry conditions. The field consists of 360 experimental plots, with 30 seeds planted in two rows per plot.</p>
+    <p>The initial implementation focused on bitter vetch grown under dry conditions, consisting of 360 experimental plots with 30 seeds planted in two rows per plot.</p>
 
     <h2>Methodology</h2>
 
-    <p>I used drone-derived NDVI imagery to separate vegetation from soil and created individual plot boundaries in QGIS. I then developed a Python-based workflow to identify and count plant stands within each plot.</p>
+    <h3>Data Acquisition and Preprocessing</h3>
+<p>The primary data source was a high-resolution, drone-derived Normalized Difference Vegetation Index (NDVI) orthomosaic containing approximately 173 million raster pixels, with a spatial resolution of approximately 0.9 cm per pixel.</p>
+<p>The imagery was processed using Python, QGIS and GDAL. Individual experimental plot boundaries were established in QGIS and assigned unique identifiers to maintain consistency between spatial features, experimental records and analytical outputs.</p>
+<p>Rather than processing the entire raster as a single image, the dataset was divided into smaller, plot-specific processing windows. Raster masks were generated from the corresponding polygon geometries, allowing numerical operations to be performed independently within each experimental plot.</p>
+<p>Invalid pixels and NoData values were excluded during preprocessing. Coordinate reference systems, raster geometry, polygon boundaries and data coverage were also checked before further processing.</p>
+<h3>Algorithm Development and Feature Extraction</h3>
+<p>A Python-based image-processing algorithm was developed using NumPy, SciPy, GDAL and the QGIS Python API (PyQGIS). The workflow combines numerical computation, signal processing, spatial analysis and rule-based feature detection.</p>
+<h4>Image segmentation</h4>
+<p>NDVI thresholding was initially applied to distinguish vegetation-related pixels from the surrounding background. Connected-component analysis was used to group neighboring pixels into candidate objects.</p>
 
-    <p>One of the main challenges was distinguishing individual plants when vegetation overlapped or appeared as multiple disconnected regions in the imagery. I refined the detection method to account for these conditions and generate plot-level stand counts.</p>
+    <p>A major challenge was that individual plants could appear as multiple disconnected regions, while neighboring plants could overlap and form a single connected region. Additional processing was therefore required to distinguish individual objects from fragmented or overlapping vegetation.</p>
+<h4>Adaptive local-contrast detection</h4>
+<p>Fixed thresholds alone can miss features with weaker spectral signals. To address this limitation, the refined algorithm incorporated adaptive local-contrast analysis.</p>
+<p>Gaussian filtering was applied at different spatial scales to estimate local and background signals. The difference between these filtered arrays was then calculated to identify localized spectral peaks.</p>
+<p>Median absolute deviation (MAD), a robust statistical measure of variability, was used to estimate signal noise and establish adaptive detection criteria. Candidate features were evaluated based on local contrast, peak NDVI, pixel area and surrounding spatial support.</p>
+<p>This approach allowed additional features to be identified without relying exclusively on a single global vegetation threshold.</p>
+<h4>Spatial filtering and duplicate prevention</h4>
+<p>Spatial information was incorporated into the detection process to distinguish valid candidates from unrelated vegetation and image noise.</p>
+<p>Pixel coordinates were transformed into geographic coordinates and evaluated relative to the orientation and planting-row structure of each experimental plot. The expected row positions were estimated using existing detections and newly identified candidates.</p>
+<p>Distance-based filtering was implemented to prevent duplicate detections. When two candidate points appeared close together, the spectral profile between them was examined to determine whether sufficient separation existed.</p>
+<p>Each accepted detection was associated with a unique identifier, plot ID, spatial coordinates and relevant numerical attributes, including pixel area, peak NDVI and local contrast where available.</p>
 
-    <p>The workflow also produces geospatial detection points and automatically records the results in Excel for further analysis.</p>
+    <h3>Data Engineering and Automation</h3>
+<p>The workflow converts raster-based observations into structured point-level and plot-level datasets that can be used for further statistical analysis.</p>
+<p>Individual detections are aggregated by plot ID, allowing automated calculation of plot-level counts and row-specific measurements. The processed data are exported into CSV, Excel and GeoPackage formats to support statistical analysis, spatial visualization and integration with existing research records.</p>
+<p>Data integrity checks were incorporated throughout the workflow to verify unique identifiers, polygon membership, record completeness, duplicate prevention and consistency between exported datasets.</p>
+<p>Separate algorithm versions, diagnostic records and quality-control flags were maintained to support reproducibility, troubleshooting and comparison of results without modifying the original research data.</p>
 
     <p class="metadata">
         Tools and libraries: NumPy, SciPy, GDAL, PyQGIS and XlsxWriter.
     </p>
+<div id="technical-workflow" style="margin:32px 0;">
+<h3>Computational Workflow</h3>
+<ol aria-label="Six stages of the computational workflow" style="display:grid;gap:12px;padding:0;margin:18px 0;"><li style="list-style:none; border:1px solid #d8d8d8; border-left:3px solid #a60f2d; padding:14px 18px; margin:0; border-radius:3px;">
+<span style="font-size:.8em;color:#a60f2d;">01</span> &nbsp; <strong>Raw geospatial dataset</strong>
+<div style="font-size:.9em;color:#666;margin-top:5px;overflow-wrap:anywhere;">14,934 × 11,611 pixels · Approximately 173 million pixels</div></li>
+<li style="list-style:none; border:1px solid #d8d8d8; border-left:3px solid #a60f2d; padding:14px 18px; margin:0; border-radius:3px;">
+<span style="font-size:.8em;color:#a60f2d;">02</span> &nbsp; <strong>Data preprocessing and spatial segmentation</strong>
+<div style="font-size:.9em;color:#666;margin-top:5px;overflow-wrap:anywhere;">GDAL · NumPy · NoData filtering · 360 polygon masks</div></li>
+<li style="list-style:none; border:1px solid #d8d8d8; border-left:3px solid #a60f2d; padding:14px 18px; margin:0; border-radius:3px;">
+<span style="font-size:.8em;color:#a60f2d;">03</span> &nbsp; <strong>Feature extraction algorithm</strong>
+<div style="font-size:.9em;color:#666;margin-top:5px;overflow-wrap:anywhere;">NDVI thresholding · Connected components · Gaussian filtering · Adaptive local contrast · Spatial row estimation · Duplicate prevention</div></li>
+<li style="list-style:none; border:1px solid #d8d8d8; border-left:3px solid #a60f2d; padding:14px 18px; margin:0; border-radius:3px;">
+<span style="font-size:.8em;color:#a60f2d;">04</span> &nbsp; <strong>Structured feature-level data</strong>
+<div style="font-size:.9em;color:#666;margin-top:5px;overflow-wrap:anywhere;">4,793 estimated objects with spatial identifiers and numerical attributes</div></li>
+<li style="list-style:none; border:1px solid #d8d8d8; border-left:3px solid #a60f2d; padding:14px 18px; margin:0; border-radius:3px;">
+<span style="font-size:.8em;color:#a60f2d;">05</span> &nbsp; <strong>Aggregation and quality control</strong>
+<div style="font-size:.9em;color:#666;margin-top:5px;overflow-wrap:anywhere;">Plot IDs · Numerical summaries · Integrity checks</div></li>
+<li style="list-style:none; border:1px solid #d8d8d8; border-left:3px solid #a60f2d; padding:14px 18px; margin:0; border-radius:3px;">
+<span style="font-size:.8em;color:#a60f2d;">06</span> &nbsp; <strong>Data products and analytics</strong>
+<div style="font-size:.9em;color:#666;margin-top:5px;overflow-wrap:anywhere;">CSV · Excel · GeoPackage · QGIS · Statistics · Interactive dashboard</div></li></ol>
+<p style="font-size:.9em;color:#666;">Overview of the image-to-data pipeline used in the stand-counting case study.</p>
+<h3>Algorithm Logic</h3>
+<p>The following pseudocode summarizes the processing stages, including preservation of previously accepted detections during the V6 refinement.</p>
+<pre style="background:#f3f3f0;border:1px solid #ddd;border-radius:4px;padding:16px;overflow-x:auto;font-size:.83em;line-height:1.6;"><code># Simplified representation of the analytical workflow
+for plot in experimental_plots:
+    data = extract_raster_window(plot)
+    valid_data = apply_spatial_mask(data, plot)
+
+    # Initial detection (V5)
+    baseline = detect_initial_features(valid_data)
+
+    # Additive refinement (V6)
+    candidates = detect_local_contrast(valid_data)
+    candidates = apply_spatial_filtering(candidates)
+    additions = reject_duplicates(candidates, baseline)
+    features = retain_baseline_and_add(baseline, additions)
+
+    records = extract_feature_attributes(features)
+    aggregate_by_plot(records)
+
+validate_output()
+export_structured_data()</code></pre>
+<p style="font-size:.9em;color:#666;">Illustrative pseudocode representing the workflow, not the original USDA source code.</p>
+</div>
+
 
     
 <div class="research-visuals">
@@ -292,20 +362,34 @@ Explore the interactive analytics dashboard &rarr;
     
     </div>
 
-    <h3>Algorithm refinement</h3>
+    <h3>Algorithm Refinement and Results</h3>
 
-    <p>The initial V5 workflow detected 4,259 stands. The refined V6 workflow retained these detections and identified 534 additional plant stands, bringing the estimated total to 4,793.</p>
+    <p>The initial V5 workflow identified 4,259 estimated plant stands. Further refinement through adaptive local-contrast detection and spatial filtering produced the V6 workflow.</p>
+<p>All previously accepted V5 detections were preserved, while 534 additional features were identified, bringing the estimated total to 4,793 across 360 experimental plots.</p>
 
-    <p class="note">
-        The 12.54% increase represents additional detections,
-        not a measured improvement in accuracy.
-    </p>
+    <p>This represents a 12.54% increase in detections, with an average of 13.31 estimated plant stands per plot.</p>
+<p>The results were reviewed through geospatial overlays, plot-level comparisons, descriptive statistics and automated consistency checks. All 360 experimental plots were represented in the final output, with corresponding spatial and tabular records.</p>
+<p style="font-size:.9em;color:#666;">The 12.54% increase represents additional detections, not a measured improvement in accuracy.</p>
 
     <p>The estimated counts still need to be validated against manually collected field measurements.</p>
+<h3>Statistical Analysis and Data Visualization</h3>
+<p>Following feature extraction, the structured datasets were used for exploratory data analysis, descriptive statistics, frequency distributions and comparisons between algorithm versions.</p>
+<p>An interactive dashboard was developed to provide access to plot-level results, detection distributions and changes introduced during algorithm refinement.</p>
+<p>A separate reproducible analytical demonstration was also developed using Python, Jupyter Notebook and GitHub. Automated tests were incorporated to verify key aspects of the analytical workflow. The public detection demonstration uses synthetic imagery rather than the original USDA research algorithm and imagery.</p>
 
-    <h2>Ongoing Work</h2>
+    <h2>Future Applications and Scalability</h2>
 
-    <p>Stand counting is the first step of a broader effort to automate agricultural field data collection. I am currently working on extending this approach to other plant traits, including flower color, plant dimensions, and temperature measurements related to heat tolerance.</p>
+    <p>The long-term objective extends beyond automated stand counting. The underlying framework provides a foundation for processing spatial datasets, extracting measurable features, organizing observations and automating analytical workflows.</p>
+<p>Further development is intended to support additional applications, including:</p>
+<ul>
+<li>Automated feature and object detection from high-resolution imagery.</li>
+<li>Classification of plant characteristics using image-derived attributes.</li>
+<li>Extraction of height, length, width and other spatial measurements.</li>
+<li>Processing and analysis of thermal and multispectral datasets.</li>
+<li>Integration of aerial observations with manually collected research data.</li>
+<li>Statistical modeling and comparative analysis across experimental populations and sampling dates.</li>
+</ul>
+<p>The existing preprocessing, spatial segmentation, feature extraction, data aggregation and quality-control components can be adapted for these applications, with detection methods and validation procedures adjusted according to the characteristics of each dataset.</p>
 
     <p>
         <a href="../index.html#research">← Back to research</a>
@@ -315,27 +399,16 @@ Explore the interactive analytics dashboard &rarr;
 <section id="coursework">
 <h2>Connection to my coursework</h2>
 
-<p>Much of what I have learned in my Data Analytics
-courses at Washington State University relates directly
-to my research at USDA-ARS.</p>
+<p>Several concepts introduced through my Data Analytics coursework at Washington State University have been applied throughout this project.</p>
 
-<p>I have applied concepts from
-<strong>Model-based and Data-based Methods for Data Analytics</strong>,
-including exploratory data analysis and probability
-distributions, to examine plant stand counts across
-experimental plots.</p>
+<p>Exploratory data analysis, probability distributions and descriptive statistics from <strong>Model-based and Data-based Methods for Data Analytics</strong> were used to examine extracted measurements and detection patterns.</p>
 
-<p>My coursework in
-<strong>Corporate Data Analytics</strong>
-has helped me develop interactive dashboards and
-present research findings in a way that is easier
-to understand and interpret.</p>
+<p>Concepts from <strong>Corporate Data Analytics</strong> were incorporated into interactive dashboard development, data visualization and the communication of analytical findings.</p>
 
-<p>I also plan to apply methods from
-<strong>Statistical Modeling for Data Analytics</strong>
-to evaluate the relationship between drone-derived
-measurements and manually collected field data,
-with the goal of reducing manual fieldwork.</p>
+<p>Methods from <strong>Statistical Modeling for Data Analytics</strong> provide a foundation for further investigation of relationships between image-derived features and independently collected field measurements.</p>
+<p>The project has provided an opportunity to connect academic knowledge with practical experience in algorithm development, data engineering, statistical analysis and research automation.</p>
+<h3>Technologies and Tools</h3>
+<p>Python, NumPy, SciPy, Pandas, QGIS, PyQGIS, GDAL, XlsxWriter, Excel, Matplotlib, Jupyter Notebook, Git, GitHub and Linux.</p>
 
 </section>
 </main>
