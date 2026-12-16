@@ -59,6 +59,22 @@
     .metrics strong {font-size:25px;}
 }
 </style>
+<style id="geo-technical-style">
+.geo-flow {margin:24px 0; padding:18px; border:1px solid #d7d7d7; border-radius:5px;}
+.geo-flow-step {padding:14px; border:1px solid #ddd; border-radius:4px; text-align:center; margin:0;}
+.geo-flow-step strong {color:#a60f2d; display:block; margin-bottom:4px;}
+.geo-flow-arrow {text-align:center; color:#777; padding:4px; font-size:20px;}
+.geo-branches {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.geo-code {margin:22px 0; border:1px solid #ddd; padding:14px; border-radius:4px;}
+.geo-code summary {cursor:pointer;color:#a60f2d; font-weight:bold;}
+.geo-code pre {overflow-x:auto; background:#ededed; color:#242424; padding:14px; font-size:13px; line-height:1.55; white-space:pre;}
+.geo-schema {display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0;}
+.geo-schema div {border:1px solid #ddd; padding:14px; border-radius:4px; text-align:center; overflow-wrap:anywhere;}
+.geo-schema strong {display:block;color:#a60f2d;}
+.geo-schema .geo-child {grid-column:1/-1; max-width:440px; width:100%; box-sizing:border-box; justify-self:center;}
+.geo-note {font-size:.9em;color:#555;}
+@media(max-width:600px) {.geo-branches,.geo-schema {grid-template-columns:1fr;} .geo-flow {padding:10px;}}
+</style>
 </head>
 <body>
 <main class="research-page">
@@ -66,24 +82,21 @@
 <p><a href="../index.html">&larr; Back to homepage</a></p>
 
 <h1>Geospatial and Statistical Analysis of Crop Development</h1>
+<p><em>Data Engineering, Multivariate Analytics and Predictive Modeling</em></p>
 
 <p>USDA-ARS | Central Ferry, Washington | 2026</p>
 <p><em>Research in progress</em></p>
 
-<p>My research focuses on using multispectral drone imagery
-to study variation in crop development across experimental
-plots. I use Python and geospatial tools to extract
-plot-level measurements and transform aerial imagery into
-structured data for statistical analysis.</p>
+<p>This research focuses on transforming large volumes of multispectral drone imagery into structured datasets for statistical analysis and computational modeling. The project was developed to investigate how spatial and spectral information can be extracted, organized and analyzed to understand variation across experimental populations.</p>
+<p>While the automated stand-counting project focuses on identifying individual objects from imagery, this project extends the computational approach to plot-level feature extraction, relational database development, multivariate analysis and statistical modeling. The initial analysis was conducted using early lentil imagery collected at Central Ferry across multiple acquisition dates in 2026.</p>
 
 <div class="metrics">
 <div><strong>616</strong>Grid polygons analyzed</div>
-<div><strong>4.72M</strong>Pixel observations per band</div>
+<div><strong>4.72M</strong>Pixel observations per band (June 25)</div>
 <div><strong>22</strong>Dataset columns</div>
 </div>
 
-<p><strong>Tools:</strong> Python, QGIS, GDAL, NumPy,
-Pandas and Matplotlib.</p>
+<p><strong>Tools:</strong> Python, SQL, SQLite, QGIS, GDAL, NumPy, Pandas and Matplotlib.</p>
 
 <h2>Interactive imagery coverage dashboard</h2>
 <p>Explore which grid polygons passed quality checks across seven sampling dates. <a href="early-lentil-coverage.html">Open interactive field dashboard &rarr;</a></p>
@@ -122,15 +135,155 @@ actual field imagery and extracted measurements.
 
 </div>
 
+<section id="data-pipeline">
+<h2>Computational workflow</h2>
+<p>The project follows an extract, transform and load (ETL) approach. Raw raster observations are converted into plot-level numerical features, stored in a relational database, and selected for statistical analysis through explicit quality-control rules. Each stage produces an output that becomes the input for the next.</p>
+
+<ol id="geo-numbered-workflow"
+aria-label="Seven stages of the computational workflow"
+style="display:grid;gap:12px;padding:0;margin:18px 0;">
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+01</span>
+&nbsp;
+<strong>Multispectral imagery</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+Near-infrared and red bands · 4.72 million pixel observations per band on June 25
+</div>
+
+</li>
+
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+02</span>
+&nbsp;
+<strong>Spatial processing</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+QGIS polygon grid · GDAL raster windows · 616 logical polygons
+</div>
+
+</li>
+
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+03</span>
+&nbsp;
+<strong>Feature engineering and batch extraction</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+NumPy masks · Spectral ratios · Numerical summaries · 4,312 records and 22 columns
+</div>
+
+</li>
+
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+04</span>
+&nbsp;
+<strong>Relational database development</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+SQLite · Primary and foreign keys · SQL views · Data integrity checks
+</div>
+
+</li>
+
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+05</span>
+&nbsp;
+<strong>Quality control and analytical selection</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+3,223 coverage-qualified records · Single-date and multi-date subsets
+</div>
+
+</li>
+
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+06</span>
+&nbsp;
+<strong>Statistical analysis and modeling</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+Exploratory analysis · Pearson and Spearman correlation · PCA · Temporal analysis · Linear, quadratic and Ridge regression · Spatial cross-validation
+</div>
+
+</li>
+
+
+<li style="list-style:none;
+border:1px solid #d8d8d8;
+border-left:3px solid #a60f2d;
+padding:14px 18px;
+margin:0;border-radius:3px;">
+
+<span style="font-size:.8em;color:#a60f2d;">
+07</span>
+&nbsp;
+<strong>Reporting and reproducibility</strong>
+
+<div style="font-size:.9em;color:#666;
+margin-top:5px;overflow-wrap:anywhere;">
+Interactive dashboards · Statistical visualizations · Jupyter Notebook · GitHub · Automated testing
+</div>
+
+</li>
+</ol>
+<p class="geo-note">The coverage rule does not validate physical plot identity, spectral calibration or spatial registration across acquisitions.</p>
+</section>
 <section id="field-visualization">
 
 <h2>Experimental field and drone imagery</h2>
 
-<p>My work at Central Ferry involves processing drone
-imagery and organizing experimental plots into spatial
-grids using QGIS. These grids allow me to extract
-measurements from individual plots and prepare the data
-for further statistical analysis.</p>
+<p>The primary datasets consist of high-resolution multispectral orthomosaics containing near-infrared (NIR) and red spectral information. A spatial grid of 616 polygons was developed in QGIS, arranged into 22 rows and 28 positions. Each polygon was assigned a unique logical identifier to associate measurements with the same grid location across acquisitions.</p>
+<p>Python and GDAL were used to inspect coordinate reference systems, raster dimensions, pixel size, geographic boundaries and affine geotransforms. Compatibility checks ensured that the NIR and red rasters shared the same coordinate system, dimensions and pixel grid within each acquisition. Cross-date registration was evaluated separately.</p>
+<p>Instead of loading entire orthomosaics into memory, the raster data were read through smaller geographic windows defined by polygon boundaries. Each polygon was rasterized into a temporary mask, restricting numerical operations to the intended region. The June 25 acquisition alone contained approximately 4.72 million pixel observations per spectral band across the selected polygons.</p>
 
 <figure>
 <a href="../assets/images/research/field/Full_Field_Overview.png"
@@ -147,9 +300,7 @@ at approximately 1.43 cm per pixel.
 
 <h3>Field observations across sampling dates</h3>
 
-<p>I also compared imagery collected at different stages
-of the growing season to examine spatial consistency
-and differences in the visible vegetation signal.</p>
+<p>Imagery collected at different stages of the growing season was compared visually to examine spatial consistency and differences in the visible vegetation signal. The comparisons also helped identify offsets that require further registration work.</p>
 
 <figure>
 <a href="../assets/images/research/field/Four_Date_Field_Comparison.png"
@@ -171,9 +322,11 @@ remains under review.
 
 <h2>Multispectral imagery and vegetation segmentation</h2>
 
-<p>I examined near-infrared and red imagery to distinguish
-vegetation from its surrounding background and evaluate
-different spectral thresholds.</p>
+<p>The extracted raster measurements were converted into NumPy arrays for numerical processing. NoData values, invalid pixels, masked image regions and zero denominators were excluded. A normalized spectral index was calculated from the stored near-infrared and red values:</p>
+<p><strong>NDVI = (NIR &minus; Red) / (NIR + Red)</strong></p>
+<p>Because the reflectance encoding has not yet been independently confirmed, these measurements are treated as provisional NDVI values. Rather than retaining only a single mean per polygon, multiple features were extracted to characterize the distribution and variability of the underlying observations.</p>
+<ul><li>Mean, median and standard deviation of the spectral index.</li><li>25th, 75th and 90th percentiles.</li><li>Percentage of valid pixels above exploratory thresholds of 0.30, 0.50 and 0.65.</li><li>Conditional mean values for pixels exceeding each threshold.</li><li>Pixel counts, valid-pixel coverage and quality status.</li></ul>
+<p>The extraction dataset contains 22 columns combining spatial identifiers, acquisition dates, numerical features and quality-control information. This feature-engineering stage connects raw spatial imagery with the statistical methods applied later.</p>
 
 <figure>
 <a href="../assets/images/research/geospatial/NDVI_Visual_Diagnostic.png" target="_blank" rel="noopener">
@@ -182,11 +335,52 @@ different spectral thresholds.</p>
 <figcaption>Multispectral imagery and vegetation segmentation across three early lentil plots.</figcaption>
 </figure>
 
+<section id="relational-data">
+<h2>Automated multi-date processing</h2>
+<p>The initial extraction was extended into a batch-processing pipeline. Python was used to locate the corresponding spectral files for each acquisition, validate their structure, process the polygon windows and generate standardized records. Exception handling and acquisition-level reports were incorporated so that a failed dataset would not interrupt the remaining dates.</p>
+<p>Seven acquisitions were successfully processed, producing 4,312 plot-date records across 616 logical grid polygons. An eighth acquisition, August 6, was excluded because its red raster was unreadable. The individual CSV outputs were combined using the grid identifier and acquisition date as a unique record key. Even when a polygon lacked imagery, its record and quality status were retained.</p>
+<details class="geo-code"><summary>Illustrative Python example</summary><p>Conceptual demonstration, not the original private research source code.</p><pre><code># Simplified ETL logic
+for date in acquisition_dates:
+    nir, red = load_spectral_rasters(date)
+    validate_raster_geometry(nir, red)
+    for plot in spatial_grid:
+        record = initialize_record(plot.id, date)
+        pixels = extract_raster_window(nir, red, plot)
+        if pixels is None:
+            record.status = &quot;Outside or partial extent&quot;
+        else:
+            valid = apply_quality_mask(pixels)
+            record.coverage = valid_pixel_fraction(valid)
+            record.status = classify_coverage(record.coverage)
+            if valid.any():
+                record.features = calculate_spectral_features(pixels, valid)
+        save_record(record)
+validate_dataset()
+load_relational_database()</code></pre></details>
+
+<h2>Relational database development and data quality</h2>
+<p>To manage repeated measurements consistently, a relational SQLite database was developed around three connected tables. Plot identifiers and acquisition metadata are stored separately from the numerical observations, allowing the same spatial location to be linked to multiple dates without duplicating its identifying information.</p>
+<div class="geo-schema" role="group" aria-label="Database schema: plots and acquisitions each have a one-to-many relationship with observations">
+<div><strong>Plots</strong><code>plot_id</code> (primary key)<br>Row and position</div>
+<div><strong>Acquisitions</strong><code>date</code> (primary key)<br>Status and pixel size</div>
+<div class="geo-child" style="border:none;padding:0;">Both tables connect one-to-many &darr;</div>
+<div class="geo-child"><strong>Observations</strong>Composite primary key: <code>plot_id + date</code><br>Foreign keys to both parent tables<br>Spectral features, coverage and status</div>
+</div>
+<p>Primary keys, foreign key constraints and a composite key were implemented to prevent duplicate or inconsistent records. Missing numerical measurements were stored as SQL NULL values, rather than being replaced with zeros. Automated checks confirmed that all seven processed dates contained the expected grid identifiers and that the database passed its integrity and foreign key checks.</p>
+<p>A provisional 95% minimum valid-pixel coverage rule was introduced. Of 4,312 records, 3,223 (74.74%) met the rule, while 1,089 did not. SQL views were created to isolate coverage-qualified observations and dates on which all 616 polygons met the rule. No polygon met the coverage requirement on all seven acquisitions.</p>
+<details class="geo-code"><summary>Illustrative SQL example</summary><p>Conceptual demonstration, not the original private research source code.</p><pre><code>SELECT date,
+       COUNT(*) AS total_records,
+       SUM(CASE WHEN status = &#x27;OK&#x27; THEN 1 ELSE 0 END)
+           AS qualified_records
+FROM observations
+GROUP BY date
+ORDER BY date;</code></pre></details>
+
+<p>These acquisition-level summaries form the basis of the interactive imagery coverage dashboard. The database also provides the analytical subsets used for the multivariate, temporal and regression analyses that follow.</p>
+</section>
 <h2>Spatial variation across the field</h2>
 
-<p>Plot-level measurements were organized into a spatial
-grid to examine variation across field rows and planting
-positions.</p>
+<p>Plot-level features were organized by logical field row and position to examine spatial patterns. The heatmap represents the logical grid rather than a surveyed or independently registered field map, helping identify areas requiring further investigation.</p>
 
 <figure>
 <a href="../assets/images/research/geospatial/Field_Vegetation_Heatmap.png" target="_blank" rel="noopener">
@@ -197,9 +391,8 @@ positions.</p>
 
 <h2>Exploratory statistical analysis</h2>
 
-<p>I used descriptive statistics, empirical probability
-distributions and sensitivity analysis to better understand
-the extracted measurements.</p>
+<p>Before statistical modeling, exploratory data analysis was performed to examine feature distributions, variability and completeness. Python, Pandas, NumPy and Matplotlib were used to generate descriptive statistics, histograms, empirical cumulative distribution functions, boxplots and spatial heatmaps.</p>
+<p>Threshold sensitivity analysis was particularly useful for understanding how filtering criteria affect the resulting measurements. Missing conditional means were kept separate from actual zero-valued observations, rather than being interpreted as an absence of vegetation.</p>
 
 <div class="chart-grid">
 
@@ -224,26 +417,12 @@ the extracted measurements.</p>
 <figcaption>Comparison of three exploratory vegetation thresholds.</figcaption>
 </figure>
 
-<h2>Connection to my coursework</h2>
-
-<p>This project has allowed me to apply concepts from
-<strong>Model-based and Data-based Methods for Data Analytics</strong>,
-including empirical probability, distributions and
-exploratory data analysis.</p>
-
-<p>My coursework in <strong>Corporate Data Analytics</strong>
-also connects closely to how I visualize, interpret and
-communicate research findings.</p>
-
-
 <section id="multivariate-analysis">
 
 <h2>Multivariate statistical analysis</h2>
 
-<p>I examined relationships between four spectral features
-extracted from 616 early lentil grid polygons. Three of
-the features showed strong correlations, suggesting
-that they contain much of the same information.</p>
+<p>Several extracted features describe related properties of the same spectral index. Multivariate analysis was therefore performed using the June 25 dataset of 616 grid polygons to investigate relationships between variables and identify potentially redundant information.</p>
+<p>Pearson and Spearman correlation coefficients were calculated for four selected features: median spectral index, standard deviation, 90th percentile, and percentage of valid pixels above 0.30. Pearson measures linear association, while Spearman examines rank-based association. The strongest Pearson correlation was approximately 0.973, suggesting substantial overlap among some of these features.</p>
 
 <div class="metrics">
 <div><strong>0.973</strong>Strongest Pearson correlation</div>
@@ -273,10 +452,8 @@ that they contain much of the same information.</p>
 
 <h3>Principal component analysis</h3>
 
-<p>After standardizing the four features, I used principal
-component analysis to reduce dimensionality. The first
-two components retained approximately 98.57% of the
-original standardized feature variance.</p>
+<p>Principal component analysis (PCA) was applied after standardizing the four numerical features so that differences in scale did not dominate the analysis. Eigenvalues, explained variance and component loadings were examined to understand the contributions of the original variables.</p>
+<p>The first two components retained approximately 98.57% of the standardized feature variance, reducing the feature dimensions from four to two, a 50% reduction for this selected dataset.</p>
 
 <div class="chart-grid">
 
@@ -296,10 +473,7 @@ original standardized feature variance.</p>
 
 </div>
 
-<p>This analysis allowed me to apply multivariate statistical
-concepts from my coursework at Washington State University,
-particularly covariance, correlation, standardization
-and dimensionality reduction.</p>
+<p>The result demonstrates the usefulness of dimensionality reduction when working with correlated numerical features. The strong associations may partly reflect their shared mathematical origin, rather than independent biological mechanisms.</p>
 
 <p><em>These findings are exploratory. All four features
 are derived from the same provisional spectral index.
@@ -320,11 +494,8 @@ are retained as preliminary comparisons and require
 reassessment after spatial registration is corrected.</p>
 
 
-<p>I extended my analysis across four sampling dates
-to examine how spectral measurements changed throughout
-the growing season. Using the same 616 logical grid
-polygons, I compared distributions, paired changes
-and the consistency of plot rankings over time.</p>
+<p>The relational database made it possible to organize measurements across dates. Four acquisitions had all 616 logical polygons meet the provisional coverage rule, forming a balanced subset of 2,464 grid-date records. These are repeated logical grid observations, not confirmed measurements of identical physical plots.</p>
+<p>Descriptive statistics, paired changes and Spearman rank correlations were used to compare spectral distributions across June 22, June 25, July 14 and August 11. Differences in image resolution were considered, including a comparison using alternative starting dates.</p>
 
 <div class="metrics">
 <div><strong>2,464</strong>Repeated observations</div>
@@ -373,10 +544,7 @@ Rank correlations between different dates ranged
 from 0.104 to 0.321, suggesting limited consistency
 in relative spectral measurements over time.</p>
 
-<p>This work has helped me apply concepts from
-<strong>Statistical Modeling for Data Analytics</strong>,
-particularly the preparation and comparison of
-repeated observations before predictive modeling.</p>
+<p>The results highlight an important limitation of longitudinal spatial data: consistent identifiers and coverage qualification do not guarantee that the same physical objects are being measured. The comparisons are retained as preliminary until spatial registration can be corrected and verified.</p>
 
 <p><em>These are exploratory spectral comparisons,
 not validated measurements of crop growth or health.
@@ -390,15 +558,17 @@ and reflectance calibration may influence the results.</em></p>
 
 <h2>Spatial regression and model evaluation</h2>
 
-<p>I investigated whether field position could explain
-variation in spectral measurements across 616 early
-lentil grid polygons. Using the June 25 imagery, I
-compared a mean baseline, multiple linear regression,
-quadratic regression and Ridge regression.</p>
+<p>A single-date regression diagnostic was developed to investigate whether logical field position could explain variation in the extracted spectral measurements. June 25 was selected because the grid appeared best aligned with that imagery. The response variable was the percentage of valid pixels above the provisional spectral threshold of 0.30; logical row and plot position were the explanatory variables.</p>
+<p>Four model configurations were evaluated: a mean baseline, multiple linear regression, quadratic polynomial regression and quadratic Ridge regression. Polynomial terms were introduced to investigate nonlinear spatial relationships, while Ridge regularization penalized coefficients to examine whether generalization could be improved.</p>
 
-<p>Rather than randomly splitting neighboring plots,
-I held out contiguous sections of the field to evaluate
-how well each model performed on unseen locations.</p>
+<h3>Spatial cross-validation</h3>
+<p>A conventional random train-test split was avoided because neighboring observations may share spatial characteristics. Instead, five contiguous bands per axis were held out in turn, with an adjacent row or position excluded from training around each test band to reduce nearby leakage. Row-based and position-based partitions were evaluated independently.</p>
+<p>Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), R-squared and prediction bias were used to evaluate held-out performance.</p><details class="geo-code"><summary>Illustrative Python example</summary><p>Conceptual demonstration, not the original private research source code.</p><pre><code># Conceptual model evaluation; folds include spatial buffers
+for train, test in spatial_folds:
+    model.fit(X[train], y[train])
+    predictions = model.predict(X[test])
+    evaluate_performance(y[test], predictions)</code></pre></details>
+
 
 <div class="metrics">
 <div><strong>616</strong>Grid polygons</div>
@@ -419,15 +589,10 @@ position-band spatial validation. Lower RMSE is better.</figcaption>
 
 <h3>What I learned</h3>
 
-<p>Field position alone provided limited predictive
-information. While regularization improved the quadratic
-model, the more complex models did not consistently
-outperform the mean baseline.</p>
+<p>Multiple linear regression achieved approximately 5% lower RMSE than the held-out mean baseline under position-based validation, but not under row-based validation. Quadratic regression produced larger prediction errors, while Ridge regularization improved performance relative to the unregularized quadratic model under both schemes.</p>
+<p>All models returned negative held-out R-squared values relative to the overall observed mean benchmark. Field position alone therefore provided limited predictive information. Increasing model complexity did not consistently improve performance, highlighting the importance of evaluating against a simple baseline.</p>
 
-<p>This analysis helped me apply regression,
-regularization and model evaluation methods from
-<strong>Statistical Modeling for Data Analytics</strong>
-to a real research problem.</p>
+<p>The regression analysis is retained as a spatial modeling diagnostic rather than a successful prediction of crop health or biological characteristics.</p>
 
 <p><em>The prediction target is a provisional spectral
 pixel fraction, not measured canopy cover, plant count
@@ -437,18 +602,21 @@ Independent field validation remains outstanding.</em></p>
 
 </section>
 
+<h2>Interactive reporting and reproducibility</h2>
+<p>The processed datasets and SQL query results were used to develop interactive reporting. The imagery coverage dashboard allows users to select an acquisition date and inspect the coverage category of individual logical grid positions. Statistical figures provide a separate view of feature distributions, correlation, dimensionality reduction, temporal comparisons and regression performance.</p>
+<p>A separate technical repository was developed using Python, SQL, Jupyter Notebook and automated testing. Its public demonstration uses synthetic datasets rather than the original research imagery or private SQLite database. The analytical tests and notebook execution are checked through GitHub Actions. This demonstrates the reproducible analytical workflow without claiming that the public notebook recreates the original field results or raster extraction.</p>
 <h2>Current limitations and next steps</h2>
-
-<p>These preliminary results are based on drone imagery
-collected on June 25, 2026. Reflectance calibration,
-physical plot identity and independent field validation
-remain to be confirmed.</p>
-
-<p>I plan to extend this analysis across multiple sampling
-dates and apply methods from
-<strong>Statistical Modeling for Data Analytics</strong>
-to investigate relationships between aerial measurements
-and manually collected field traits.</p>
+<p>The underlying data-processing architecture can be extended to other experimental populations, acquisition dates and measurement types. Spatial extraction, feature engineering, database management and analytical selection are reusable components; the methods used to extract new traits will need to be adapted to the relevant imagery and validated separately.</p>
+<p>Future work is intended to integrate plant height, canopy dimensions, thermal measurements, flowering characteristics and independently collected field observations. Feature selection, regularized regression, classification and predictive modeling can then be explored where suitable validated response variables are available.</p>
+<p>Reflectance calibration, correspondence between logical identifiers and physical experimental plots, border mapping, cross-date registration and independent field validation remain outstanding. The existing temporal comparisons require reassessment once registration is corrected. The single-date analysis remains exploratory as well.</p>
+<section id="geo-coursework">
+<h2>Connection to my coursework</h2>
+<p>Several concepts introduced through my Data Analytics coursework at Washington State University have been applied throughout this project. Methods from <strong>Model-based and Data-based Methods for Data Analytics</strong> were used to examine empirical distributions, variability and relationships between numerical features.</p>
+<p>Concepts from <strong>Corporate Data Analytics</strong> contributed to interactive dashboard development, data-quality reporting and the communication of analytical findings. Multiple regression, polynomial modeling, regularization, cross-validation and model evaluation connect directly with <strong>Statistical Modeling for Data Analytics</strong>.</p>
+<p>The relational database also provided practical experience in database design, SQL queries, primary and foreign key relationships, and structured data management.</p>
+</section>
+<h2>Technologies and tools</h2>
+<p>Python, SQL, SQLite, QGIS, GDAL, NumPy, Pandas, Matplotlib, Jupyter Notebook, HTML, CSS, JavaScript, Git, GitHub, GitHub Actions and Linux.</p>
 
 <hr>
 <p>Jubayer Ahmed | Research Portfolio</p>
